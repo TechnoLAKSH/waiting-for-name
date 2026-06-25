@@ -1,0 +1,328 @@
+type _ImmutableObjectStorageRefillResult = 
+ record {
+   success: opt bool;
+   topped_up_amount: opt nat;
+ };
+type _ImmutableObjectStorageRefillInformation = record {
+                                                  proposed_top_up_amount:
+                                                   opt nat;};
+type _ImmutableObjectStorageCreateCertificateResult = 
+ record {
+   blob_hash: text;
+   method: text;
+ };
+type YogaExperience = 
+ variant {
+   advanced;
+   beginner;
+   intermediate;
+ };
+type Username = text;
+type UserWithProfile = 
+ record {
+   account: UserAccount;
+   profile: opt UserProfile;
+ };
+type UserProfile = 
+ record {
+   age: opt nat;
+   dailyPracticeTime: opt DailyPracticeTime;
+   fitnessGoal: opt FitnessGoal;
+   fullName: text;
+   gender: opt Gender;
+   height: opt nat;
+   updatedAt: Timestamp;
+   userId: UserId;
+   weight: opt nat;
+   yogaExperience: opt YogaExperience;
+ };
+type UserId = principal;
+type UserAccount = 
+ record {
+   createdAt: Timestamp;
+   email: Email;
+   emailVerified: bool;
+   id: UserId;
+   passwordHash: text;
+   role: Role;
+   username: Username;
+ };
+type UnlockStatus = 
+ record {
+   courseId: CourseId;
+   isLocked: bool;
+   reason: opt text;
+ };
+type Timestamp = nat;
+type Role = 
+ variant {
+   admin;
+   user;
+ };
+type RegisterInput = 
+ record {
+   email: text;
+   password: text;
+   username: text;
+ };
+type ProgressSummary = 
+ record {
+   currentStreak: nat;
+   overallProgressPercent: nat;
+   practiceHoursEstimate: nat;
+   totalCoursesCompleted: nat;
+   totalCoursesStarted: nat;
+   totalLessonsCompleted: nat;
+ };
+type ProfileInput = 
+ record {
+   age: opt nat;
+   dailyPracticeTime: opt DailyPracticeTime;
+   fitnessGoal: opt FitnessGoal;
+   fullName: text;
+   gender: opt Gender;
+   height: opt nat;
+   weight: opt nat;
+   yogaExperience: opt YogaExperience;
+ };
+type PlatformStats = 
+ record {
+   activeUsers: nat;
+   totalCompletions: nat;
+   totalContactSubmissions: nat;
+   totalCourses: nat;
+   totalLessons: nat;
+   totalUsers: nat;
+ };
+type NextLesson = 
+ record {
+   courseId: CourseId;
+   courseTitle: text;
+   difficulty: Difficulty;
+   lessonId: LessonId;
+   lessonTitle: text;
+ };
+type LoginInput = 
+ record {
+   password: text;
+   username: text;
+ };
+type LessonProgress = 
+ record {
+   completed: bool;
+   completedAt: opt Timestamp;
+   courseId: CourseId;
+   lessonId: LessonId;
+   userId: UserId;
+ };
+type LessonInput = 
+ record {
+   courseId: CourseId;
+   description: text;
+   durationMinutes: nat;
+   orderIndex: nat;
+   title: text;
+   video: opt ExternalBlob;
+   videoUrl: opt text;
+ };
+type LessonId = nat;
+type Lesson = 
+ record {
+   courseId: CourseId;
+   createdAt: Timestamp;
+   description: text;
+   durationMinutes: nat;
+   id: LessonId;
+   orderIndex: nat;
+   title: text;
+   video: opt ExternalBlob;
+   videoUrl: opt text;
+ };
+type Gender = 
+ variant {
+   female;
+   male;
+   other;
+   preferNotToSay;
+ };
+type FitnessGoal = 
+ variant {
+   flexibility;
+   generalFitness;
+   strength;
+   stressRelief;
+   weightLoss;
+ };
+type ExternalBlob = blob;
+type Email = text;
+type Difficulty = 
+ variant {
+   advanced;
+   beginner;
+   intermediate;
+ };
+type DailyPracticeTime = 
+ variant {
+   lessThan15Min;
+   min15to30;
+   min30to60;
+   moreThan60Min;
+ };
+type CourseProgress = 
+ record {
+   completedLessons: nat;
+   courseId: CourseId;
+   lastAccessedAt: Timestamp;
+   startedAt: Timestamp;
+   totalLessons: nat;
+   userId: UserId;
+ };
+type CourseInput = 
+ record {
+   description: text;
+   difficulty: Difficulty;
+   durationMinutes: nat;
+   image: opt ExternalBlob;
+   title: text;
+ };
+type CourseId = nat;
+type Course = 
+ record {
+   createdAt: Timestamp;
+   description: text;
+   difficulty: Difficulty;
+   durationMinutes: nat;
+   id: CourseId;
+   image: opt ExternalBlob;
+   title: text;
+   updatedAt: Timestamp;
+ };
+type ContactSubmission = 
+ record {
+   email: Email;
+   id: nat;
+   message: text;
+   name: text;
+   subject: text;
+   submittedAt: Timestamp;
+ };
+type ContactFormInput = 
+ record {
+   email: text;
+   message: text;
+   name: text;
+   subject: text;
+ };
+type ChatMessage = 
+ record {
+   content: text;
+   id: nat;
+   role: variant {
+           assistant;
+           user;
+         };
+   timestamp: Timestamp;
+   userId: UserId;
+ };
+type AuthResult = 
+ variant {
+   error: text;
+   success: record {
+              role: Role;
+              token: text;
+              userId: UserId;
+            };
+ };
+service : {
+  __chatHistories: () -> (reserved) query;
+  __contactSubmissions: (io: opt nat, count: opt nat) ->
+   (vec ContactSubmission) query;
+  __courseProgress: () -> (reserved) query;
+  __courses: (ko: opt nat, count: opt nat) ->
+   (vec record {
+          nat;
+          Course;
+        }) query;
+  __emailToId: (ko: opt text, count: opt nat) ->
+   (vec record {
+          text;
+          principal;
+        }) query;
+  __lessonProgress: () -> (reserved) query;
+  __lessons: (ko: opt nat, count: opt nat) ->
+   (vec record {
+          nat;
+          Lesson;
+        }) query;
+  __nextCourseId: () -> (reserved) query;
+  __nextLessonId: () -> (reserved) query;
+  __nextMessageId: () -> (reserved) query;
+  __nextSubmissionId: () -> (reserved) query;
+  __profiles: (ko: opt principal, count: opt nat) ->
+   (vec record {
+          principal;
+          UserProfile;
+        }) query;
+  __seeded: () -> (bool) query;
+  __usernameToId: (ko: opt text, count: opt nat) ->
+   (vec record {
+          text;
+          principal;
+        }) query;
+  __users: (ko: opt principal, count: opt nat) ->
+   (vec record {
+          principal;
+          UserAccount;
+        }) query;
+  __verifiedEmails: () -> (reserved) query;
+  _caffeineEmailVerify: (email: text) -> ();
+  _immutableObjectStorageBlobsAreLive: (hashes: vec blob) -> (vec bool) query;
+  _immutableObjectStorageBlobsToDelete: () -> (vec blob) query;
+  _immutableObjectStorageConfirmBlobDeletion: (blobs: vec blob) -> ();
+  _immutableObjectStorageCreateCertificate: (blobHash: text) ->
+   (_ImmutableObjectStorageCreateCertificateResult);
+  _immutableObjectStorageRefillCashier: (refillInformation:
+   opt _ImmutableObjectStorageRefillInformation) ->
+   (_ImmutableObjectStorageRefillResult);
+  _immutableObjectStorageUpdateGatewayPrincipals: () -> ();
+  clearChatHistory: () -> (bool);
+  createCourse: (input: CourseInput) -> (Course);
+  createLesson: (input: LessonInput) -> (Lesson);
+  createProfile: (input: ProfileInput) -> (UserProfile);
+  deleteCourse: (courseId: nat) -> (bool);
+  deleteLesson: (lessonId: nat) -> (bool);
+  getAllUsers: () -> (vec UserWithProfile);
+  getChatHistory: () -> (vec ChatMessage) query;
+  getContactSubmissions: () -> (vec ContactSubmission);
+  getContinueWatching: () -> (opt NextLesson) query;
+  getCourse: (courseId: nat) -> (opt Course) query;
+  getCourseUnlockStatus: (courseId: nat) -> (opt UnlockStatus) query;
+  getCurrentUser: () -> (opt UserAccount) query;
+  getLesson: (lessonId: nat) -> (opt Lesson) query;
+  getMyCourseProgress: (courseId: nat) -> (opt CourseProgress) query;
+  getMyCourseUnlockStatus: (courseId: nat) -> (opt UnlockStatus) query;
+  getMyDashboardStats: () -> (ProgressSummary) query;
+  getMyLessonProgress: (lessonId: nat) -> (opt LessonProgress) query;
+  getMyProfile: () -> (opt UserProfile) query;
+  getMyProgressSummary: () -> (vec CourseProgress) query;
+  getPlatformStats: () -> (PlatformStats);
+  hasProfile: () -> (bool) query;
+  listContactSubmissions: () -> (vec ContactSubmission) query;
+  listCourses: () -> (vec Course) query;
+  listCoursesByDifficulty: (difficulty: Difficulty) -> (vec Course) query;
+  listLessons: (courseId: nat) -> (vec Lesson) query;
+  login: (input: LoginInput) -> (AuthResult);
+  markLessonComplete: (lessonId: nat, courseId: nat, totalLessons: nat) ->
+   (LessonProgress);
+  markLessonIncomplete: (lessonId: nat, courseId: nat, totalLessons: 
+   nat) -> (LessonProgress);
+  register: (input: RegisterInput) -> (AuthResult);
+  requestPasswordReset: (email: text) -> ();
+  resetPassword: (token: text, newPassword: text) -> (AuthResult);
+  sendChatMessage: (content: text) -> (ChatMessage);
+  submitContactForm: (input: ContactFormInput) -> (ContactSubmission);
+  updateCourse: (courseId: nat, input: CourseInput) -> (opt Course);
+  updateLesson: (lessonId: nat, input: LessonInput) -> (opt Lesson);
+  updateProfile: (input: ProfileInput) -> (opt UserProfile);
+  verifyEmailToken: (token: text) -> (bool);
+}

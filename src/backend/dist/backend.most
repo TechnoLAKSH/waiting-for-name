@@ -1,0 +1,530 @@
+// Version: 4.0.0
+type ChatMessage__559859432 =
+  {
+    content : Text;
+    id : Nat;
+    role : {#assistant; #user};
+    timestamp : Timestamp__301639476;
+    userId : UserId__158757552
+  };
+type ContactSubmission__93684224 =
+  {
+    email : Email__469657226;
+    id : Nat;
+    message : Text;
+    name : Text;
+    subject : Text;
+    submittedAt : Timestamp__301639476
+  };
+type CourseId__584042316 = CourseId__927523888;
+type CourseId__927523888 = Nat;
+type CourseId__970638867 = Nat;
+type CourseProgress__1068190329 =
+  {
+    completedLessons : Nat;
+    courseId : CourseId__584042316;
+    lastAccessedAt : Timestamp__301639476;
+    startedAt : Timestamp__301639476;
+    totalLessons : Nat;
+    userId : UserId__158757552
+  };
+type Course__848816755 =
+  {
+    createdAt : Timestamp__301639476;
+    description : Text;
+    difficulty : Difficulty__180257951;
+    durationMinutes : Nat;
+    id : CourseId__970638867;
+    image : ?ExternalBlob__365673026;
+    title : Text;
+    updatedAt : Timestamp__301639476
+  };
+type DailyPracticeTime__219357719 =
+  {#lessThan15Min; #min15to30; #min30to60; #moreThan60Min};
+type Data__628993992<T> = {var count : Nat__1040412405; elements : [var ?T]};
+type Data__80296667<K, V> =
+  {var count : Nat__1040412405; kvs : [var ?(K, V)]};
+type Difficulty__180257951 = Difficulty__971497521;
+type Difficulty__971497521 = {#advanced; #beginner; #intermediate};
+type Email__469657226 = Text;
+type ExternalBlob__365673026 = Blob;
+type FitnessGoal__813231237 =
+  {#flexibility; #generalFitness; #strength; #stressRelief; #weightLoss};
+type Gender__94681853 = {#female; #male; #other; #preferNotToSay};
+type Internal__1007892817<T> =
+  {children : [var ?Node__918630472<T>]; data : Data__628993992<T>};
+type Internal__41346355<K, V> =
+  {children : [var ?Node__1000929467<K, V>]; data : Data__80296667<K, V>};
+type Leaf__693487502<T> = {data : Data__628993992<T>};
+type Leaf__712614010<K, V> = {data : Data__80296667<K, V>};
+type LessonId__21783266 = Nat;
+type LessonId__256994577 = Nat;
+type LessonId__287875843 = LessonId__21783266;
+type LessonProgress__80166999 =
+  {
+    completed : Bool;
+    completedAt : ?Timestamp__301639476;
+    courseId : CourseId__584042316;
+    lessonId : LessonId__287875843;
+    userId : UserId__158757552
+  };
+type Lesson__417184398 =
+  {
+    courseId : CourseId__970638867;
+    createdAt : Timestamp__301639476;
+    description : Text;
+    durationMinutes : Nat;
+    id : LessonId__256994577;
+    orderIndex : Nat;
+    title : Text;
+    video : ?ExternalBlob__365673026;
+    videoUrl : ?Text
+  };
+type List__529703492<T> =
+  {
+    var blockIndex : Nat__1040412405;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__1040412405
+  };
+type List__560604548<T> = List__529703492<T>;
+type Map__222667396<K, V> = Map__912772452<K, V>;
+type Map__709709801<K, V> =
+  {var root : Node__1000929467<K, V>; var size : Nat__1040412405};
+type Map__912772452<K, V> = Map__709709801<K, V>;
+type Nat__1040412405 = Nat__920180692;
+type Nat__920180692 = Nat;
+type NewActor__47413545 =
+  {
+    var chatHistories :
+      Map__222667396<Principal,
+                      List__560604548<{
+                                        content : Text;
+                                        id : Nat;
+                                        role : {#assistant; #user};
+                                        timestamp : Nat;
+                                        userId : Principal
+                                      }>>;
+    var contactSubmissions :
+      List__560604548<{
+                        email : Text;
+                        id : Nat;
+                        message : Text;
+                        name : Text;
+                        subject : Text;
+                        submittedAt : Nat
+                      }>;
+    var courseProgress :
+      Map__222667396<(Principal, Nat),
+                      {
+                        completedLessons : Nat;
+                        courseId : Nat;
+                        lastAccessedAt : Nat;
+                        startedAt : Nat;
+                        totalLessons : Nat;
+                        userId : Principal
+                      }>;
+    var courses :
+      Map__222667396<Nat,
+                      {
+                        createdAt : Nat;
+                        description : Text;
+                        difficulty : {#advanced; #beginner; #intermediate};
+                        durationMinutes : Nat;
+                        id : Nat;
+                        image : ?Blob;
+                        title : Text;
+                        updatedAt : Nat
+                      }>;
+    var emailToId : Map__222667396<Text, Principal>;
+    var lessonProgress :
+      Map__222667396<(Principal, Nat),
+                      {
+                        completed : Bool;
+                        completedAt : ?Nat;
+                        courseId : Nat;
+                        lessonId : Nat;
+                        userId : Principal
+                      }>;
+    var lessons :
+      Map__222667396<Nat,
+                      {
+                        courseId : Nat;
+                        createdAt : Nat;
+                        description : Text;
+                        durationMinutes : Nat;
+                        id : Nat;
+                        orderIndex : Nat;
+                        title : Text;
+                        video : ?Blob;
+                        videoUrl : ?Text
+                      }>;
+    var nextCourseId : {var value : Nat};
+    var nextLessonId : {var value : Nat};
+    var nextMessageId : {var value : Nat};
+    var nextSubmissionId : {var value : Nat};
+    var profiles :
+      Map__222667396<Principal,
+                      {
+                        age : ?Nat;
+                        dailyPracticeTime :
+                          ?{
+                             #lessThan15Min;
+                             #min15to30;
+                             #min30to60;
+                             #moreThan60Min
+                           };
+                        fitnessGoal :
+                          ?{
+                             #flexibility;
+                             #generalFitness;
+                             #strength;
+                             #stressRelief;
+                             #weightLoss
+                           };
+                        fullName : Text;
+                        gender : ?{#female; #male; #other; #preferNotToSay};
+                        height : ?Nat;
+                        updatedAt : Nat;
+                        userId : Principal;
+                        weight : ?Nat;
+                        yogaExperience :
+                          ?{#advanced; #beginner; #intermediate}
+                      }>;
+    var seeded : Bool;
+    var usernameToId : Map__222667396<Text, Principal>;
+    var users :
+      Map__222667396<Principal,
+                      {
+                        createdAt : Nat;
+                        email : Text;
+                        emailVerified : Bool;
+                        id : Principal;
+                        passwordHash : Text;
+                        role : {#admin; #user};
+                        username : Text
+                      }>;
+    var verifiedEmails : {verifiedEmails : Set__1052415927<Text>}
+  };
+type NewActor__884501048 =
+  {
+    var chatHistories :
+      Map__222667396<Principal,
+                      List__560604548<{
+                                        content : Text;
+                                        id : Nat;
+                                        role : {#assistant; #user};
+                                        timestamp : Nat;
+                                        userId : Principal
+                                      }>>;
+    var contactSubmissions :
+      List__560604548<{
+                        email : Text;
+                        id : Nat;
+                        message : Text;
+                        name : Text;
+                        subject : Text;
+                        submittedAt : Nat
+                      }>;
+    var courseProgress :
+      Map__222667396<(Principal, Nat),
+                      {
+                        completedLessons : Nat;
+                        courseId : Nat;
+                        lastAccessedAt : Nat;
+                        startedAt : Nat;
+                        totalLessons : Nat;
+                        userId : Principal
+                      }>;
+    var courses :
+      Map__222667396<Nat,
+                      {
+                        createdAt : Nat;
+                        description : Text;
+                        difficulty : {#advanced; #beginner; #intermediate};
+                        durationMinutes : Nat;
+                        id : Nat;
+                        image : ?Blob;
+                        title : Text;
+                        updatedAt : Nat
+                      }>;
+    var emailToId : Map__222667396<Text, Principal>;
+    var lessonProgress :
+      Map__222667396<(Principal, Nat),
+                      {
+                        completed : Bool;
+                        completedAt : ?Nat;
+                        courseId : Nat;
+                        lessonId : Nat;
+                        userId : Principal
+                      }>;
+    var lessons :
+      Map__222667396<Nat,
+                      {
+                        courseId : Nat;
+                        createdAt : Nat;
+                        description : Text;
+                        durationMinutes : Nat;
+                        id : Nat;
+                        orderIndex : Nat;
+                        title : Text;
+                        video : ?Blob
+                      }>;
+    var nextCourseId : {var value : Nat};
+    var nextLessonId : {var value : Nat};
+    var nextMessageId : {var value : Nat};
+    var nextSubmissionId : {var value : Nat};
+    var profiles :
+      Map__222667396<Principal,
+                      {
+                        age : ?Nat;
+                        dailyPracticeTime :
+                          ?{
+                             #lessThan15Min;
+                             #min15to30;
+                             #min30to60;
+                             #moreThan60Min
+                           };
+                        fitnessGoal :
+                          ?{
+                             #flexibility;
+                             #generalFitness;
+                             #strength;
+                             #stressRelief;
+                             #weightLoss
+                           };
+                        fullName : Text;
+                        gender : ?{#female; #male; #other; #preferNotToSay};
+                        height : ?Nat;
+                        updatedAt : Nat;
+                        userId : Principal;
+                        weight : ?Nat;
+                        yogaExperience :
+                          ?{#advanced; #beginner; #intermediate}
+                      }>;
+    var usernameToId : Map__222667396<Text, Principal>;
+    var users :
+      Map__222667396<Principal,
+                      {
+                        createdAt : Nat;
+                        email : Text;
+                        emailVerified : Bool;
+                        id : Principal;
+                        passwordHash : Text;
+                        role : {#admin; #user};
+                        username : Text
+                      }>;
+    var verifiedEmails : {verifiedEmails : Set__1052415927<Text>}
+  };
+type Node__1000929467<K, V> =
+  {#internal : Internal__41346355<K, V>; #leaf : Leaf__712614010<K, V>};
+type Node__918630472<T> =
+  {#internal : Internal__1007892817<T>; #leaf : Leaf__693487502<T>};
+type OldActor__405883532 =
+  {
+    var chatHistories :
+      Map__222667396<Principal,
+                      List__560604548<{
+                                        content : Text;
+                                        id : Nat;
+                                        role : {#assistant; #user};
+                                        timestamp : Nat;
+                                        userId : Principal
+                                      }>>;
+    var contactSubmissions :
+      List__560604548<{
+                        email : Text;
+                        id : Nat;
+                        message : Text;
+                        name : Text;
+                        subject : Text;
+                        submittedAt : Nat
+                      }>;
+    var courseProgress :
+      Map__222667396<(Principal, Nat),
+                      {
+                        completedLessons : Nat;
+                        courseId : Nat;
+                        lastAccessedAt : Nat;
+                        startedAt : Nat;
+                        totalLessons : Nat;
+                        userId : Principal
+                      }>;
+    var courses :
+      Map__222667396<Nat,
+                      {
+                        createdAt : Nat;
+                        description : Text;
+                        difficulty : {#advanced; #beginner; #intermediate};
+                        durationMinutes : Nat;
+                        id : Nat;
+                        image : ?Blob;
+                        title : Text;
+                        updatedAt : Nat
+                      }>;
+    var emailToId : Map__222667396<Text, Principal>;
+    var lessonProgress :
+      Map__222667396<(Principal, Nat),
+                      {
+                        completed : Bool;
+                        completedAt : ?Nat;
+                        courseId : Nat;
+                        lessonId : Nat;
+                        userId : Principal
+                      }>;
+    var lessons :
+      Map__222667396<Nat,
+                      {
+                        courseId : Nat;
+                        createdAt : Nat;
+                        description : Text;
+                        durationMinutes : Nat;
+                        id : Nat;
+                        orderIndex : Nat;
+                        title : Text;
+                        video : ?Blob
+                      }>;
+    var nextCourseId : {var value : Nat};
+    var nextLessonId : {var value : Nat};
+    var nextMessageId : {var value : Nat};
+    var nextSubmissionId : {var value : Nat};
+    var profiles :
+      Map__222667396<Principal,
+                      {
+                        age : ?Nat;
+                        dailyPracticeTime :
+                          ?{
+                             #lessThan15Min;
+                             #min15to30;
+                             #min30to60;
+                             #moreThan60Min
+                           };
+                        fitnessGoal :
+                          ?{
+                             #flexibility;
+                             #generalFitness;
+                             #strength;
+                             #stressRelief;
+                             #weightLoss
+                           };
+                        fullName : Text;
+                        gender : ?{#female; #male; #other; #preferNotToSay};
+                        height : ?Nat;
+                        updatedAt : Nat;
+                        userId : Principal;
+                        weight : ?Nat;
+                        yogaExperience :
+                          ?{#advanced; #beginner; #intermediate}
+                      }>;
+    var usernameToId : Map__222667396<Text, Principal>;
+    var users :
+      Map__222667396<Principal,
+                      {
+                        createdAt : Nat;
+                        email : Text;
+                        emailVerified : Bool;
+                        id : Principal;
+                        passwordHash : Text;
+                        role : {#admin; #user};
+                        username : Text
+                      }>;
+    var verifiedEmails : {verifiedEmails : Set__1052415927<Text>}
+  };
+type OldActor__666938585 = {};
+type Role__300349085 = {#admin; #user};
+type Set__1052415927<T> = Set__310360741<T>;
+type Set__310360741<T> =
+  {var root : Node__918630472<T>; var size : Nat__1040412405};
+type Timestamp__301639476 = Nat;
+type UserAccount__389869349 =
+  {
+    createdAt : Timestamp__301639476;
+    email : Email__469657226;
+    emailVerified : Bool;
+    id : UserId__158757552;
+    passwordHash : Text;
+    role : Role__300349085;
+    username : Username__115559951
+  };
+type UserId__158757552 = Principal;
+type UserProfile__446616884 =
+  {
+    age : ?Nat;
+    dailyPracticeTime : ?DailyPracticeTime__219357719;
+    fitnessGoal : ?FitnessGoal__813231237;
+    fullName : Text;
+    gender : ?Gender__94681853;
+    height : ?Nat;
+    updatedAt : Timestamp__301639476;
+    userId : UserId__158757552;
+    weight : ?Nat;
+    yogaExperience : ?YogaExperience__161410114
+  };
+type Username__115559951 = Text;
+type YogaExperience__161410114 = {#advanced; #beginner; #intermediate};
+{
+  "20250621_000000_InitialState" :
+    (_old : OldActor__666938585) -> NewActor__884501048;
+  "20250623_000000_AddVideoUrlToLessons" :
+    (old : OldActor__405883532) -> NewActor__47413545
+}
+actor  {
+  stable chatHistories :
+    {
+      var root :
+        Node__1000929467<Principal, List__560604548<ChatMessage__559859432>>;
+      var size : Nat__1040412405
+    };
+  stable contactSubmissions :
+    {
+      var blockIndex : Nat__1040412405;
+      var blocks : [var [var ?ContactSubmission__93684224]];
+      var elementIndex : Nat__1040412405
+    };
+  stable courseProgress :
+    {
+      var root :
+        Node__1000929467<(Principal, Nat), CourseProgress__1068190329>;
+      var size : Nat__1040412405
+    };
+  stable courses :
+    {
+      var root : Node__1000929467<Nat, Course__848816755>;
+      var size : Nat__1040412405
+    };
+  stable emailToId :
+    {
+      var root : Node__1000929467<Text, Principal>;
+      var size : Nat__1040412405
+    };
+  stable lessonProgress :
+    {
+      var root : Node__1000929467<(Principal, Nat), LessonProgress__80166999>;
+      var size : Nat__1040412405
+    };
+  stable lessons :
+    {
+      var root : Node__1000929467<Nat, Lesson__417184398>;
+      var size : Nat__1040412405
+    };
+  stable nextCourseId : {var value : Nat};
+  stable nextLessonId : {var value : Nat};
+  stable nextMessageId : {var value : Nat};
+  stable nextSubmissionId : {var value : Nat};
+  stable profiles :
+    {
+      var root : Node__1000929467<Principal, UserProfile__446616884>;
+      var size : Nat__1040412405
+    };
+  stable var seeded : Bool;
+  stable usernameToId :
+    {
+      var root : Node__1000929467<Text, Principal>;
+      var size : Nat__1040412405
+    };
+  stable users :
+    {
+      var root : Node__1000929467<Principal, UserAccount__389869349>;
+      var size : Nat__1040412405
+    };
+  stable verifiedEmails : {verifiedEmails : Set__1052415927<Text>}
+};

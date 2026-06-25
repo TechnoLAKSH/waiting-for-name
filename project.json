@@ -1,0 +1,20 @@
+{
+  "overview": "Yogima is a yoga learning platform with structured courses, progress tracking, an admin panel for course management, and an AI coach for personalized guidance.",
+  "features": [
+    "Structured yoga courses with modules and video lessons",
+    "Progress tracking with lesson completion and unlock system",
+    "Admin panel for course, lesson, user, and contact management",
+    "AI coach chat with personalized yoga guidance",
+    "Dark and light mode with premium yoga theme"
+  ],
+  "category": "education",
+  "tags": [
+    "yoga",
+    "learning",
+    "courses",
+    "admin",
+    "ai-coach",
+    "progress-tracking"
+  ],
+  "last_updated": "2026-06-21T11:50:27.687Z"
+}
